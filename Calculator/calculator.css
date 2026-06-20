@@ -1,0 +1,141 @@
+  :root {
+    --body-bg: #2B2D31;     /* page background */
+    --case: #1F2023;        /* calculator body / bezel */
+    --case-edge: #313338;   /* lighter edge highlight on the case */
+    --lcd-bg: #C7D3BA;      /* LCD screen, greenish-grey glass */
+    --lcd-ghost: #B6C2AA;   /* faint unlit segments on the LCD */
+    --lcd-text: #1C2A1E;    /* active LCD digits */
+    --key-num: #34363B;     /* number keys */
+    --key-func: #44474E;    /* function keys: %, +/-, ( ) */
+    --key-text: #F1F1EE;
+    --accent-amber: #E8A33D;  /* operator keys + − × ÷ */
+    --accent-green: #6FCF73;  /* equals key */
+    --accent-rust: #C75C4D;   /* AC / DEL keys */
+
+    --font-display: 'Share Tech Mono', monospace;
+    --font-ui: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: var(--body-bg);
+    font-family: var(--font-ui);
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+  }
+
+  :focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
+
+  .calculator {
+    width: min(360px, 100%);
+    background: linear-gradient(165deg, var(--case-edge), var(--case) 30%);
+    border-radius: 26px;
+    padding: 1.4rem;
+    box-shadow:
+      0 30px 60px -25px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #84878D;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0 0.3rem 0.8rem;
+  }
+
+  .brand-row .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 6px var(--accent-green);
+    display: inline-block;
+    margin-right: 0.4rem;
+  }
+
+  .screen {
+    background: var(--lcd-bg);
+    border-radius: 12px;
+    padding: 1.3rem 1.1rem 1rem;
+    margin-bottom: 1.2rem;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen::before {
+    content: '88888888';
+    position: absolute;
+    right: 1.1rem;
+    bottom: 0.95rem;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    color: var(--lcd-ghost);
+    letter-spacing: 0.02em;
+    z-index: 0;
+  }
+
+  .screen-previous {
+    position: relative;
+    z-index: 1;
+    min-height: 1.1rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: rgba(28, 42, 30, 0.6);
+    text-align: right;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .screen-current {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    color: var(--lcd-text);
+    text-align: right;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-top: 0.2rem;
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.6rem;
+  }
+
+  button.key {
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-ui);
+    font-size: 1.15rem;
+    font-weight: 600;
+    padding: 0.95rem 0;
+    cursor: pointer;
+    color: var(--key-text);
+    background: var(--key-num);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.08s ease, filter 0.15s ease;
+  }
+
+  button.key:hover { filter: brightness(1.12); }
+  button.key:active { transform: translateY(2px); box-shadow: none; }
+
+  .key-func { background: var(--key-func); }
+  .key-op   { background: var(--accent-amber); color: #1A1304; }
+  .key-equals { background: var(--accent-green); color: #0E2110; }
+  .key-clear  { background: var(--accent-rust); color: #2A0E08; }
+
+  .key-zero { grid-column: span 2; }
+
+  @media (prefers-reduced-motion: reduce) {
+    button.key { transition: none; }
+  }
