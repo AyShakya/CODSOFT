@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Shakya | Full Stack Developer & CS Student | Portfolio</title>
+    <meta name="description" content="Portfolio of Ayush Shakya, a Computer Science student and Full Stack Developer. Experienced in building scalable systems using React, Node.js, WebSockets, Redis, and Docker.">
+    <meta name="keywords" content="Ayush Shakya, Full Stack Developer, Computer Science Student, Portfolio, React, Node.js, Redis, Docker, WebSockets, LeetCode 500+">
+    <meta name="author" content="Ayush Shakya">
+    <meta property="og:title" content="Ayush Shakya | Full Stack Developer | Portfolio">
+    <meta property="og:description" content="Full Stack Developer building real-time collaboration apps, AI agents, and cloud systems. Check out my projects and resume.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#about" class="logo" id="logo-link">Ayush Shakya</a>
+                
+                <div class="nav-container">
+                    <ul class="nav-links" id="nav-links">
+                        <li><a href="#about" class="active">About</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#resume">Resume</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-info reveal">
+                    <span class="hero-subtitle">Welcome to my space</span>
+                    <h1 class="hero-title">
+                        Hi, I'm <span class="highlight">Ayush Shakya</span>
+                    </h1>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 20px; font-family: var(--font-heading);">
+                        Full Stack Developer & Systems Learner
+                    </h2>
+                    <p class="hero-text">
+                        I build scalable web applications, real-time collaboration platforms, 
+                        AI-powered developer tools, and cloud-native backend systems. Solving complex backend challenges is what drives me.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary" id="hero-cta-contact">
+                            Let's Connect <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#projects" class="btn btn-secondary" id="hero-cta-projects">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual reveal">
+                    <div class="glowing-orbs"></div>
+                    <svg viewBox="0 0 500 380" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="15" width="470" height="350" rx="16" fill="#131b2e" stroke="var(--border-color)" stroke-width="2" />
+                        <rect x="15" y="15" width="470" height="40" rx="16" fill="#0b111e" />
+                        <circle cx="45" cy="35" r="6" fill="#ef4444" />
+                        <circle cx="65" cy="35" r="6" fill="#f59e0b" />
+                        <circle cx="85" cy="35" r="6" fill="#10b981" />
+                        <text x="250" y="40" font-family="monospace" font-size="12" fill="#64748b" text-anchor="middle">ayush-profile.js</text>
+                        
+                        <g font-family="monospace" font-size="12" fill="#64748b">
+                            <text x="35" y="90">1</text>
+                            <text x="35" y="115">2</text>
+                            <text x="35" y="140">3</text>
+                            <text x="35" y="165">4</text>
+                            <text x="35" y="190">5</text>
+                            <text x="35" y="215">6</text>
+                            <text x="35" y="240">7</text>
+                            <text x="35" y="265">8</text>
+                            <text x="35" y="290">9</text>
+                            <text x="35" y="315">10</text>
+                        </g>
+                        
+                        <g font-family="monospace" font-size="13" font-weight="500">
+                            <text x="65" y="90"><tspan fill="#6366f1">const</tspan> dev = <tspan fill="#818cf8">{</tspan></text>
+                            <text x="85" y="115">name: <tspan fill="#06b6d4">'Ayush Shakya'</tspan>,</text>
+                            <text x="85" y="140">education: <tspan fill="#06b6d4">'ABES Engineering College'</tspan>,</text>
+                            <text x="85" y="165">focus: <tspan fill="#06b6d4">'Full Stack & Distributed Systems'</tspan>,</text>
+                            <text x="85" y="190">dsaSolved: <tspan fill="#f59e0b">500+</tspan> <tspan fill="#64748b">// LeetCode</tspan>,</text>
+                            <text x="85" y="215">stack: <tspan fill="#818cf8">[</tspan><tspan fill="#10b981">'React'</tspan>, <tspan fill="#10b981">'Node.js'</tspan>, <tspan fill="#10b981">'Docker'</tspan>, <tspan fill="#10b981">'Redis'</tspan><tspan fill="#818cf8">]</tspan></text>
+                            <text x="65" y="240"><tspan fill="#818cf8">}</tspan>;</text>
+                            
+                            <text x="65" y="265"></text>
+                            <text x="65" y="290"><tspan fill="#6366f1">function</tspan> <tspan fill="#10b981">buildFuture</tspan><tspan fill="#818cf8">()</tspan> <tspan fill="#818cf8">{</tspan></text>
+                            <text x="85" y="315">dev.code<tspan fill="#818cf8">()</tspan>.optimize<tspan fill="#818cf8">()</tspan>.deploy<tspan fill="#818cf8">()</tspan>; <tspan class="code-cursor" fill="#06b6d4">█</tspan></text>
+                            <text x="65" y="340"><tspan fill="#818cf8">}</tspan></text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding: 40px 0; background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="stats-grid reveal">
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">DSA LeetCode Solved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Core Technologies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Full Stack Projects</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Introduction</span>
+                    <h2 class="section-title">About <span>Me</span></h2>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-img-box reveal">
+                        <div class="about-img-glow"></div>
+                        <div class="about-img-frame">
+                            <img src="images/profile.jpg" alt="Ayush Shakya Profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <svg viewBox="0 0 100 100" style="display: none; width: 100%; height: 100%; background: linear-gradient(135deg, #131b2e, #1e293b);" id="svg-avatar-fallback">
+                                <circle cx="50" cy="50" r="48" fill="none" stroke="var(--accent-primary)" stroke-dasharray="3 3" stroke-width="0.7" />
+                                <circle cx="50" cy="40" r="16" fill="var(--bg-tertiary)" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                                <path d="M22,76 C22,60 32,54 50,54 C68,54 78,60 78,76 C78,82 78,82 78,82 L22,82 Z" fill="var(--bg-tertiary)" stroke="var(--accent-secondary)" stroke-width="1.5" />
+                                <rect x="40" y="36" width="8" height="5" rx="1.5" fill="none" stroke="var(--accent-primary)" stroke-width="1" />
+                                <rect x="52" y="36" width="8" height="5" rx="1.5" fill="none" stroke="var(--accent-primary)" stroke-width="1" />
+                                <line x1="48" y1="38" x2="52" y2="38" stroke="var(--accent-primary)" stroke-width="1" />
+
+                                <text x="50" y="72" font-family="sans-serif" font-size="8" font-weight="bold" fill="var(--accent-primary)" text-anchor="middle">&lt;/&gt;</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="about-info reveal">
+                        <div class="about-bio">
+                            <p>
+                                Hello! I'm Ayush Shakya, a Computer Science student at <strong>ABES Engineering College</strong>. 
+                                I have a deep passion for building high-performance web applications, API design, 
+                                and learning about distributed systems infrastructure.
+                            </p>
+                            <p>
+                                I spend my free time structuring scalable architectures, optimizing query processing, 
+                                playing with container workflows like Docker, and refining analytical skills via competitive coding structures.
+                            </p>
+                        </div>
+                        
+                        <div class="tabs-header">
+                            <button class="tab-btn active" data-tab="education" id="tab-btn-education">Education</button>
+                            <button class="tab-btn" data-tab="experience" id="tab-btn-experience">Focus</button>
+                            <button class="tab-btn" data-tab="achievements" id="tab-btn-achievements">Achievements</button>
+                        </div>
+                        
+                        <div class="tab-contents">
+                            <div class="tab-content active" id="tab-education">
+                                <ul class="tab-list">
+                                    <li class="tab-list-item">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        <div>
+                                            <h4>Bachelor of Technology (B.Tech) - CS</h4>
+                                            <p>ABES Engineering College | 2023 - 2027</p>
+                                            <p>Focusing on Algorithms, DBMS, Operating Systems, and Distributed Computing.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-content" id="tab-experience">
+                                <ul class="tab-list">
+                                    <li class="tab-list-item">
+                                        <i class="fas fa-code-branch"></i>
+                                        <div>
+                                            <h4>Full-Stack Engineering</h4>
+                                            <p>Designing interfaces with React/Redux and connecting them to robust API frameworks written in Node.js or Java.</p>
+                                        </div>
+                                    </li>
+                                    <li class="tab-list-item">
+                                        <i class="fas fa-database"></i>
+                                        <div>
+                                            <h4>Data Warehousing & Cache</h4>
+                                            <p>Optimizing relational schemas on PostgreSQL and leveraging Redis as a low-latency caching and pub/sub layer.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="tab-content" id="tab-achievements">
+                                <ul class="tab-list">
+                                    <li class="tab-list-item">
+                                        <i class="fas fa-trophy"></i>
+                                        <div>
+                                            <h4>LeetCode Solved 500+ Problems</h4>
+                                            <p>Solved 500+ Data Structures & Algorithms challenges on LeetCode with key focus on dynamic programming, graphs, and system scaling structures.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">My Stack</span>
+                    <h2 class="section-title">Technical <span>Skills</span></h2>
+                </div>
+                
+                <div class="skills-container reveal">
+                    <div class="skills-category">
+                        <h3 class="skills-category-title"><i class="fas fa-terminal"></i> Languages</h3>
+                        <div class="skills-badge-grid">
+                            <span class="skill-badge"><i class="fab fa-js" style="color: #f0db4f;"></i> JavaScript</span>
+                            <span class="skill-badge"><i class="fab fa-node-js" style="color: #61dbfb;"></i> TypeScript</span>
+                            <span class="skill-badge"><i class="fab fa-java" style="color: #f89820;"></i> Java</span>
+                            <span class="skill-badge"><i class="fab fa-python" style="color: #3776ab;"></i> Python</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h3 class="skills-category-title"><i class="fas fa-laptop-code"></i> Frontend Stack</h3>
+                        <div class="skills-badge-grid">
+                            <span class="skill-badge"><i class="fab fa-react" style="color: #61dbfb;"></i> React.js</span>
+                            <span class="skill-badge"><i class="fas fa-cubes" style="color: #764abc;"></i> Redux Toolkit</span>
+                            <span class="skill-badge"><i class="fab fa-html5" style="color: #e34c26;"></i> HTML5</span>
+                            <span class="skill-badge"><i class="fab fa-css3-alt" style="color: #264de4;"></i> CSS3 / Sass</span>
+                            <span class="skill-badge"><i class="fas fa-wind" style="color: #38bdf8;"></i> Tailwind CSS</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h3 class="skills-category-title"><i class="fas fa-server"></i> Backend & Caching</h3>
+                        <div class="skills-badge-grid">
+                            <span class="skill-badge"><i class="fab fa-node-js" style="color: #3c873a;"></i> Node.js</span>
+                            <span class="skill-badge"><i class="fas fa-route"></i> Express.js</span>
+                            <span class="skill-badge"><i class="fas fa-database" style="color: #336791;"></i> PostgreSQL</span>
+                            <span class="skill-badge"><i class="fas fa-leaf" style="color: #4db33d;"></i> MongoDB</span>
+                            <span class="skill-badge"><i class="fas fa-bolt" style="color: #d82c20;"></i> Redis</span>
+                            <span class="skill-badge"><i class="fas fa-network-wired"></i> REST APIs & WebSockets</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h3 class="skills-category-title"><i class="fas fa-tools"></i> Infrastructure & DevOps</h3>
+                        <div class="skills-badge-grid">
+                            <span class="skill-badge"><i class="fab fa-docker" style="color: #0db7ed;"></i> Docker</span>
+                            <span class="skill-badge"><i class="fab fa-linux" style="color: #f0be24;"></i> Linux Systems</span>
+                            <span class="skill-badge"><i class="fas fa-server" style="color: #009639;"></i> Nginx</span>
+                            <span class="skill-badge"><i class="fab fa-git-alt" style="color: #f1502f;"></i> Git & GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">My Portfolio</span>
+                    <h2 class="section-title">Featured <span>Projects</span></h2>
+                </div>
+                
+                <div class="projects-filter-bar reveal">
+                    <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+                    <button class="filter-btn" data-filter="fullstack" id="filter-fullstack">Full-Stack</button>
+                    <button class="filter-btn" data-filter="devops" id="filter-devops">AI & DevOps</button>
+                    <button class="filter-btn" data-filter="websockets" id="filter-websockets">WebSockets</button>
+                </div>
+                
+                <div class="projects-grid reveal">
+                    <div class="project-card" data-categories="devops fullstack">
+                        <div class="project-media-box">
+                            <img src="images/watcheragent.png" alt="WatcherAgent" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="width: 100%; height: 100%; object-fit: cover;">
+                            <svg viewBox="0 0 320 200" style="display: none; width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="200" fill="#0f172a" />
+                                <rect x="15" y="15" width="290" height="170" rx="8" fill="#1e293b" stroke="var(--accent-primary)" stroke-width="1.5" />
+                                <circle cx="35" cy="30" r="4" fill="#ef4444" />
+                                <circle cx="47" cy="30" r="4" fill="#f59e0b" />
+                                <circle cx="59" cy="30" r="4" fill="#10b981" />
+                                
+                                <text x="160" y="33" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">watcher-agent-logs</text>
+                                
+                                <rect x="30" y="60" width="260" height="36" rx="4" fill="rgba(239, 68, 68, 0.08)" stroke="#ef4444" stroke-width="0.8" />
+                                <text x="45" y="82" fill="#ef4444" font-family="monospace" font-size="10" font-weight="bold">[WARN] Server Latency > 2000ms</text>
+                                <circle cx="265" cy="78" r="8" fill="rgba(239, 68, 68, 0.2)" class="alert-ring" />
+                                <circle cx="265" cy="78" r="4" fill="#ef4444" />
+                                
+                                <rect x="30" y="110" width="260" height="36" rx="4" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="0.8" />
+                                <text x="45" y="132" fill="#10b981" font-family="monospace" font-size="10" font-weight="bold">[AUTO] PR #128 merged: Fix Redis pool</text>
+                                <path d="M260,123 L265,128 L273,120" fill="none" stroke="#10b981" stroke-width="2" />
+                                
+                                <text x="35" y="170" fill="var(--accent-primary)" font-family="monospace" font-size="9">> Agent running diagnostics...</text>
+                            </svg>
+                        </div>
+                        <div class="project-card-info">
+                            <div class="project-tags">
+                                <span class="project-tag">Node.js</span>
+                                <span class="project-tag">AI/Gemini</span>
+                                <span class="project-tag">DevOps</span>
+                                <span class="project-tag">GitHub API</span>
+                            </div>
+                            <h3 class="project-card-title">WatcherAgent</h3>
+                            <p class="project-card-desc">
+                                AI-governed incident response system that automatically triages server metrics alerts, diagnoses bugs via context traces, routes approvals, and files resolved GitHub pull requests.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/AyShakya" target="_blank" class="project-link" aria-label="WatcherAgent GitHub Code">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                                <a href="#" class="project-link" aria-label="WatcherAgent Live Demo">
+                                    <i class="fas fa-external-link-alt"></i> Live Link
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-categories="fullstack websockets">
+                        <div class="project-media-box">
+                            <img src="images/livedesk.png" alt="LiveDesk" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="width: 100%; height: 100%; object-fit: cover;">
+                            <svg viewBox="0 0 320 200" style="display: none; width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="200" fill="#0f172a" />
+                                <rect x="15" y="15" width="290" height="170" rx="8" fill="#1e293b" stroke="var(--accent-primary)" stroke-width="1.5" />
+
+                                <circle cx="35" cy="30" r="4" fill="#ef4444" />
+                                <circle cx="47" cy="30" r="4" fill="#f59e0b" />
+                                <circle cx="59" cy="30" r="4" fill="#10b981" />
+                                
+                                <text x="160" y="33" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">livedesk-workspace</text>
+                                
+                                <g fill="#64748b" class="code-line-anim">
+                                    <rect x="30" y="60" width="100" height="6" rx="2" fill="var(--text-muted)" />
+                                    <rect x="30" y="75" width="180" height="6" rx="2" fill="#6366f1" />
+                                    <rect x="45" y="90" width="130" height="6" rx="2" fill="var(--accent-primary)" />
+                                    <rect x="45" y="105" width="210" height="6" rx="2" fill="var(--text-muted)" />
+                                </g>
+                                
+                                <g fill="#64748b" class="code-line-anim-2">
+                                    <rect x="45" y="120" width="150" height="6" rx="2" fill="var(--accent-primary)" />
+                                    <rect x="30" y="135" width="80" height="6" rx="2" fill="var(--text-muted)" />
+                                </g>
+                                
+                                <g transform="translate(165, 87)">
+                                    <path d="M0,0 L0,12 L3,9 L9,9 Z" fill="#ec4899" />
+                                    <rect x="8" y="10" width="35" height="12" rx="2" fill="#ec4899" />
+                                    <text x="25" y="19" fill="#ffffff" font-family="sans-serif" font-size="8" text-anchor="middle">Ayush</text>
+                                </g>
+                                
+                                <g transform="translate(195, 117)">
+                                    <path d="M0,0 L0,12 L3,9 L9,9 Z" fill="#06b6d4" />
+                                    <rect x="8" y="10" width="35" height="12" rx="2" fill="#06b6d4" />
+                                    <text x="25" y="19" fill="#ffffff" font-family="sans-serif" font-size="8" text-anchor="middle">User2</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="project-card-info">
+                            <div class="project-tags">
+                                <span class="project-tag">WebSockets</span>
+                                <span class="project-tag">Redis Pub/Sub</span>
+                                <span class="project-tag">React.js</span>
+                                <span class="project-tag">Nginx</span>
+                            </div>
+                            <h3 class="project-card-title">LiveDesk</h3>
+                            <p class="project-card-desc">
+                                Real-time collaborative workspace with editing conflict resolution, utilizing WebSockets and Redis Pub/Sub backend architecture load-balanced through Nginx.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/AyShakya" target="_blank" class="project-link" aria-label="LiveDesk GitHub Code">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                                <a href="#" class="project-link" aria-label="LiveDesk Live Demo">
+                                    <i class="fas fa-external-link-alt"></i> Live Link
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-categories="fullstack">
+                        <div class="project-media-box">
+                            <img src="images/eventease.png" alt="EventEase" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" style="width: 100%; height: 100%; object-fit: cover;">
+                            <svg viewBox="0 0 320 200" style="display: none; width: 100%; height: 100%;" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="200" fill="#0f172a" />
+                                <rect x="15" y="15" width="290" height="170" rx="8" fill="#1e293b" stroke="var(--accent-primary)" stroke-width="1.5" />
+
+                                <circle cx="35" cy="30" r="4" fill="#ef4444" />
+                                <circle cx="47" cy="30" r="4" fill="#f59e0b" />
+                                <circle cx="59" cy="30" r="4" fill="#10b981" />
+                                
+                                <text x="160" y="33" fill="#64748b" font-family="monospace" font-size="9" text-anchor="middle">eventease-dashboard</text>
+                                
+                                <rect x="35" y="60" width="70" height="100" rx="4" fill="var(--bg-primary)" stroke="var(--border-color)" />
+                                <text x="70" y="80" fill="var(--text-primary)" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">12</text>
+                                <text x="70" y="95" fill="var(--text-secondary)" font-family="sans-serif" font-size="8" text-anchor="middle">Events</text>
+                                <circle cx="70" cy="125" r="14" fill="var(--accent-glow)" />
+                                <path d="M65,125 L68,128 L75,121" fill="none" stroke="var(--accent-primary)" stroke-width="2" />
+                                
+                                <rect x="115" y="60" width="170" height="100" rx="4" fill="var(--bg-primary)" stroke="var(--border-color)" />
+                                
+                                <g transform="translate(125, 70)">
+                                    <circle cx="8" cy="8" r="6" fill="#10b981" />
+                                    <rect x="22" y="3" width="90" height="4" rx="2" fill="var(--text-primary)" />
+                                    <rect x="22" y="10" width="50" height="3" rx="1.5" fill="var(--text-muted)" />
+                                </g>
+                                
+                                <g transform="translate(125, 95)">
+                                    <circle cx="8" cy="8" r="6" fill="#6366f1" />
+                                    <rect x="22" y="3" width="100" height="4" rx="2" fill="var(--text-primary)" />
+                                    <rect x="22" y="10" width="60" height="3" rx="1.5" fill="var(--text-muted)" />
+                                </g>
+                                
+                                <g transform="translate(125, 120)">
+                                    <circle cx="8" cy="8" r="6" fill="#f59e0b" />
+                                    <rect x="22" y="3" width="70" height="4" rx="2" fill="var(--text-primary)" />
+                                    <rect x="22" y="10" width="40" height="3" rx="1.5" fill="var(--text-muted)" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="project-card-info">
+                            <div class="project-tags">
+                                <span class="project-tag">Express.js</span>
+                                <span class="project-tag">MongoDB</span>
+                                <span class="project-tag">JWT Auth</span>
+                                <span class="project-tag">CSS3</span>
+                            </div>
+                            <h3 class="project-card-title">EventEase</h3>
+                            <p class="project-card-desc">
+                                Event booking app featuring dashboard viewports, ticket checkouts, and custom user role matrices secured under stateless JWT token validations.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/AyShakya" target="_blank" class="project-link" aria-label="EventEase GitHub Code">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                                <a href="#" class="project-link" aria-label="EventEase Live Demo">
+                                    <i class="fas fa-external-link-alt"></i> Live Link
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline-sec" class="section" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Roadmap</span>
+                    <h2 class="section-title">Timeline &amp; <span>Progress</span></h2>
+                </div>
+                
+                <div class="timeline reveal" style="max-width: 800px; margin: 0 auto;">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-date">2023 - PRESENT</span>
+                        <h3 class="timeline-title">B.Tech in Computer Science &amp; Engineering</h3>
+                        <p class="timeline-desc">
+                            Pursuing undergraduate studies at ABES Engineering College. Actively studying database management systems, operational architectures, algorithms design, and networks infrastructure.
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-date">2024 - 2025</span>
+                        <h3 class="timeline-title">Real-Time Networking and AI Exploration</h3>
+                        <p class="timeline-desc">
+                            Pivoted research into real-time WebSockets communication, Pub/Sub channels (Redis), microservices caching policies, and AI integration mechanisms (LLM agent orchestration).
+                        </p>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <span class="timeline-date">2023 - ONGOING</span>
+                        <h3 class="timeline-title">Analytical Problem Solving</h3>
+                        <p class="timeline-desc">
+                            Maintained rigorous coding training, resolving 500+ logic problems on LeetCode focusing on arrays, dynamic programming, recursive trees, and sorting optimizations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resume" class="section resume-section">
+            <div class="container">
+                <div class="resume-wrapper reveal">
+                    <div class="resume-text">
+                        <h3>Looking for a Full-Stack Developer Intern?</h3>
+                        <p>
+                            I am open to summer internships, co-ops, and junior developer positions. 
+                            Download my latest resume for a detailed view of my qualifications, academic records, and projects.
+                        </p>
+                    </div>
+                    <div class="resume-actions">
+                        <a href="resume/Ayush_Shakya_Resume.pdf" download class="btn btn-primary" id="download-resume-btn">
+                            <i class="fas fa-file-pdf"></i> Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-subtitle">Get In Touch</span>
+                    <h2 class="section-title">Contact <span>Me</span></h2>
+                </div>
+                
+                <div class="contact-grid">
+                    <div class="contact-card-box reveal">
+                        <div class="contact-method-card">
+                            <div class="contact-method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <span class="contact-method-label">Email Me</span>
+                                <div class="contact-method-value">
+                                    <a href="mailto:ayshakya24@gmail.com">ayshakya24@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method-card">
+                            <div class="contact-method-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <span class="contact-method-label">Call Me</span>
+                                <div class="contact-method-value">
+                                    <a href="tel:+917983360991">+91-7983360991</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-socials-wrapper">
+                            <h3 class="contact-socials-title">Follow / Connect</h3>
+                            <div class="social-links">
+                                <a href="https://github.com/AyShakya" target="_blank" class="social-link-btn" aria-label="Ayush Shakya GitHub Profile">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://linkedin.com/in/ayush-shakya24" target="_blank" class="social-link-btn" aria-label="Ayush Shakya LinkedIn Profile">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="https://leetcode.com/ayushshakya_24" target="_blank" class="social-link-btn" aria-label="Ayush Shakya LeetCode Profile">
+                                    <i class="fas fa-code"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-box reveal">
+                        <h3 class="contact-form-title">Send a Message</h3>
+                        
+                        <div class="form-feedback" id="form-feedback"></div>
+                        
+                        <form id="contact-form" autocomplete="on">
+                            <div class="form-group-row">
+                                <div class="form-group">
+                                    <label for="contact-name" class="form-label">Full Name</label>
+                                    <input type="text" id="contact-name" name="name" class="form-control" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email" class="form-label">Email Address</label>
+                                    <input type="email" id="contact-email" name="email" class="form-control" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-subject" class="form-label">Subject</label>
+                                <input type="text" id="contact-subject" name="subject" class="form-control" placeholder="Collaboration / Job Opportunity" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contact-message" class="form-label">Message</label>
+                                <textarea id="contact-message" name="message" class="form-control" placeholder="Your message here..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: var(--border-radius-sm);" id="form-submit-btn">
+                                Send Message <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-wrapper">
+            <div class="footer-logo">Ayush Shakya</div>
+            <div class="footer-text">
+                &copy; 2026 Ayush Shakya. All Rights Reserved. Built with HTML, CSS, and Vanilla JS.
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
