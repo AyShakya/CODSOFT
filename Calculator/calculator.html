@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc-14 — A Basic Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <div class="calculator">
+
+    <div class="brand-row">
+      <span><span class="dot" aria-hidden="true"></span>Calc-14</span>
+      <span>DEG</span>
+    </div>
+
+    <!-- ============ SCREEN ============ -->
+    <div class="screen">
+      <div class="screen-previous" id="screen-previous">&nbsp;</div>
+      <div class="screen-current" id="screen-current">0</div>
+    </div>
+
+    <!-- ============ BUTTON GRID ============ -->
+    <div class="keys">
+      <button class="key key-clear"  data-action="clear">AC</button>
+      <button class="key key-func"   data-action="negate">+/-</button>
+      <button class="key key-func"   data-action="percent">%</button>
+      <button class="key key-op"     data-action="operator" data-operator="÷">÷</button>
+
+      <button class="key" data-action="number" data-number="7">7</button>
+      <button class="key" data-action="number" data-number="8">8</button>
+      <button class="key" data-action="number" data-number="9">9</button>
+      <button class="key key-op" data-action="operator" data-operator="×">×</button>
+
+      <button class="key" data-action="number" data-number="4">4</button>
+      <button class="key" data-action="number" data-number="5">5</button>
+      <button class="key" data-action="number" data-number="6">6</button>
+      <button class="key key-op" data-action="operator" data-operator="−">−</button>
+
+      <button class="key" data-action="number" data-number="1">1</button>
+      <button class="key" data-action="number" data-number="2">2</button>
+      <button class="key" data-action="number" data-number="3">3</button>
+      <button class="key key-op" data-action="operator" data-operator="+">+</button>
+
+      <button class="key key-zero" data-action="number" data-number="0">0</button>
+      <button class="key" data-action="decimal">.</button>
+      <button class="key key-equals" data-action="equals">=</button>
+    </div>
+
+  </div>
+
+<script>
+  const state = {
+    currentValue: '0',   // what's shown on the big line
+    previousValue: '',   // what's shown on the small line above it
+    operator: null,      // '+', '−', '×', or '÷'
+    justEvaluated: false // true right after pressing "="
+  };
+
+  const currentScreen = document.getElementById('screen-current');
+  const previousScreen = document.getElementById('screen-previous');
+
+  function updateScreen() {
+    currentScreen.textContent = groupThousands(state.currentValue);
+
+    if (state.operator && state.previousValue !== '') {
+      previousScreen.textContent = `${groupThousands(state.previousValue)} ${state.operator}`;
+    } else {
+      previousScreen.textContent = '\u00A0'; // non-breaking space keeps the line height steady
+    }
+  }
+
+
+  function inputNumber(digit) {
+    if (state.justEvaluated) {
+      state.currentValue = digit;
+      state.justEvaluated = false;
+      return;
+    }
+
+    if (state.currentValue === '0') {
+      state.currentValue = digit;
+    } else {
+      state.currentValue += digit;
+    }
+  }
+
+  function inputDecimal() {
+    if (state.justEvaluated) {
+      state.currentValue = '0.';
+      state.justEvaluated = false;
+      return;
+    }
+    // only add a decimal point if there isn't one already
+    if (!state.currentValue.includes('.')) {
+      state.currentValue += '.';
+    }
+  }
+
+  function chooseOperator(symbol) {
+    if (state.operator && !state.justEvaluated) {
+      evaluate();
+    }
+
+    state.operator = symbol;
+    state.previousValue = state.currentValue;
+    state.currentValue = '0';
+    state.justEvaluated = false;
+  }
+
+  function calculate(a, b, operator) {
+    // the four basic operations, picked with if / else if
+    if (operator === '+') {
+      return a + b;
+    } else if (operator === '−') {
+      return a - b;
+    } else if (operator === '×') {
+      return a * b;
+    } else if (operator === '÷') {
+      if (b === 0) {
+        return 'Error';
+      }
+      return a / b;
+    }
+    return b;
+  }
+
+  function evaluate() {
+    if (state.operator === null || state.previousValue === '') return;
+
+    const a = parseFloat(state.previousValue);
+    const b = parseFloat(state.currentValue);
+    const result = calculate(a, b, state.operator);
+
+    state.currentValue = result === 'Error' ? 'Error' : formatResult(result);
+    state.operator = null;
+    state.previousValue = '';
+    state.justEvaluated = true;
+  }
+
+  function formatResult(number) {
+    if (!isFinite(number)) return 'Error';
+    const rounded = Math.round(number * 1e8) / 1e8;
+    return String(rounded);
+  }
+
+  function groupThousands(value) {
+    if (value === 'Error') return value;
+
+    const negative = value.startsWith('-');
+    const unsigned = negative ? value.slice(1) : value;
+    const [whole, decimal] = unsigned.split('.');
+
+    let grouped = '';
+    let count = 0;
+    for (let i = whole.length - 1; i >= 0; i--) {
+      grouped = whole[i] + grouped;
+      count++;
+      if (count % 3 === 0 && i !== 0) {
+        grouped = ',' + grouped;
+      }
+    }
+
+    const result = decimal !== undefined ? `${grouped}.${decimal}` : grouped;
+    return negative ? '-' + result : result;
+  }
+
+  function clearAll() {
+    state.currentValue = '0';
+    state.previousValue = '';
+    state.operator = null;
+    state.justEvaluated = false;
+  }
+
+  function deleteLastDigit() {
+    if (state.currentValue === 'Error') {
+      state.currentValue = '0';
+      return;
+    }
+    if (state.currentValue.length > 1) {
+      state.currentValue = state.currentValue.slice(0, -1);
+    } else {
+      state.currentValue = '0';
+    }
+  }
+
+  function negate() {
+    if (state.currentValue === '0' || state.currentValue === 'Error') return;
+    state.currentValue = state.currentValue.startsWith('-')
+      ? state.currentValue.slice(1)
+      : '-' + state.currentValue;
+  }
+
+  function percent() {
+    state.currentValue = formatResult(parseFloat(state.currentValue) / 100);
+  }
+
+  const allKeys = document.querySelectorAll('.key');
+
+  allKeys.forEach(function (key) {
+    key.addEventListener('click', function () {
+      const action = key.dataset.action;
+
+      if (action === 'number') {
+        inputNumber(key.dataset.number);
+      } else if (action === 'decimal') {
+        inputDecimal();
+      } else if (action === 'operator') {
+        chooseOperator(key.dataset.operator);
+      } else if (action === 'equals') {
+        evaluate();
+      } else if (action === 'clear') {
+        clearAll();
+      } else if (action === 'negate') {
+        negate();
+      } else if (action === 'percent') {
+        percent();
+      }
+
+      updateScreen();
+    });
+  });
+
+
+  const keyMap = { '*': '×', '/': '÷', '-': '−' };
+
+  document.addEventListener('keydown', function (event) {
+    const key = event.key;
+
+    if (key >= '0' && key <= '9') {
+      inputNumber(key);
+    } else if (key === '.') {
+      inputDecimal();
+    } else if (['+', '-', '*', '/'].includes(key)) {
+      chooseOperator(keyMap[key] || key);
+    } else if (key === 'Enter' || key === '=') {
+      event.preventDefault();
+      evaluate();
+    } else if (key === 'Backspace') {
+      deleteLastDigit();
+    } else if (key === 'Escape') {
+      clearAll();
+    } else {
+      return; // ignore any other key, and skip re-rendering below
+    }
+
+    updateScreen();
+  });
+
+  // draw the initial "0" on load
+  updateScreen();
+</script>
+
+</body>
+</html>
